@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, loadEnv, type Plugin } from "vite";
@@ -6,10 +7,35 @@ import tailwindcss from "@tailwindcss/vite";
 import release from "./src/data/release.json";
 
 /** Static pages, besides the keynote at index.html. Each is `<name>/index.html` and served at `/<name>/`. */
-const PAGES = ["faq", "changelog", "press", "privacy", "support"] as const;
+const PAGES = ["faq", "changelog", "press", "privacy", "support", "license"] as const;
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Inline Markdown in the licence: links only. */
+const inline = (text: string) =>
+  escapeHtml(text).replace(/https:\/\/[^\s<]+[^\s<.,;:)]/g, (url) => `<a href="${url}">${url}</a>`);
+
+/**
+ * Renders the licence agreement (a copy of bloom-mac's LICENSE, kept in step by sync-assets) as
+ * HTML for /license/. It understands the subset the file uses: headings, paragraphs and lists.
+ * The top heading is left out, because the page supplies its own.
+ */
+function renderLicense(markdown: string) {
+  const html: string[] = [];
+  for (const block of markdown.trim().split(/\n\s*\n/)) {
+    const lines = block.split("\n");
+    if (lines[0].startsWith("# ")) continue;
+    if (lines[0].startsWith("## ")) {
+      html.push(`      <h2>${inline(lines[0].slice(3))}</h2>`);
+    } else if (lines.every((line) => line.startsWith("- "))) {
+      html.push("      <ul>", ...lines.map((line) => `        <li>${inline(line.slice(2))}</li>`), "      </ul>");
+    } else {
+      html.push(`      <p>${inline(lines.join(" "))}</p>`);
+    }
+  }
+  return html.join("\n");
+}
 
 const megabytes = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 
@@ -40,6 +66,7 @@ function siteValues(origin: string): Plugin {
     RELEASE_CHANGES_HTML: release.changes
       .map((line) => `        <li>${escapeHtml(line)}</li>`)
       .join("\n"),
+    LICENSE_HTML: renderLicense(readFileSync(resolve(root, "src/data/license.md"), "utf8")),
   };
   return {
     name: "bloom-site-values",

@@ -840,6 +840,9 @@ export function KeynoteCinema() {
                 <a href="/support/" className="text-[#6e6e73] no-underline hover:text-[#f5f5f7]">
                   Support
                 </a>
+                <a href="/license/" className="text-[#6e6e73] no-underline hover:text-[#f5f5f7]">
+                  Licence
+                </a>
                 <a
                   href={release.releasePageUrl}
                   target="_blank"

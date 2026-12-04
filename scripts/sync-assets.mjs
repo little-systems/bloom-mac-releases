@@ -72,7 +72,16 @@ for (const file of deviceFiles) {
   }
 }
 
-// 4. Release metadata from bloom-mac
+// 4. Licence agreement and third-party notices. The licence page renders license.md at build
+// time, and both files are also served as plain text.
+syncFile(path.join(macRoot, "LICENSE"), path.join(siteRoot, "src/data/license.md"));
+syncFile(path.join(macRoot, "LICENSE"), path.join(siteRoot, "public/legal/bloom-mac-licence.txt"));
+syncFile(
+  path.join(macRoot, "THIRD_PARTY_NOTICES.md"),
+  path.join(siteRoot, "public/legal/third-party-notices.txt")
+);
+
+// 5. Release metadata from bloom-mac
 const version = fs.readFileSync(path.join(macRoot, "VERSION"), "utf8").trim();
 const releaseDir = path.join(macRoot, "build/release", `v${version}`);
 const distEnv = fs.readFileSync(path.join(macRoot, "scripts/release/distribution.env"), "utf8");
@@ -150,5 +159,5 @@ if (checkMode) {
   }
   console.log(`All Bloom for Mac v${version} assets and release metadata are in sync.`);
 } else {
-  console.log(`Synced Bloom for Mac v${version} (build ${buildNumber}): brand, agents, ${deviceFiles.length} device assets, and release.json.`);
+  console.log(`Synced Bloom for Mac v${version} (build ${buildNumber}): brand, agents, ${deviceFiles.length} device assets, the licence, and release.json.`);
 }

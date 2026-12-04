@@ -95,7 +95,7 @@ export function SpecsDrawer({ open, onClose }: SpecsDrawerProps) {
                     ["Requirements", `macOS ${release.minimumSystemVersion.replace(/\.0$/, "")} or later, Apple silicon. Wraps the notch; a floating pill on displays without one`],
                     ["Privacy", "Zero telemetry, zero accounts, local 0600 storage, per-feature permissions"],
                     ["Updates", "Sparkle 2 with EdDSA verification; permissions survive updates"],
-                    ["License", "Free to use · Portable bloom-* settings (Windows & Linux)"],
+                    ["Licence", "Freeware, free for personal and commercial use · Portable bloom-* settings (Windows & Linux)"],
                   ].map(([k, v]) => (
                     <div key={k} className="grid grid-cols-3 gap-3 py-3">
                       <dt className="text-[#86868b]">{k}</dt>
