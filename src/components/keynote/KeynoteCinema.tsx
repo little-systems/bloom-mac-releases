@@ -778,7 +778,7 @@ export function KeynoteCinema() {
                   Appcast
                 </a>
                 <a
-                  href="https://github.com/little-systems/bloom"
+                  href="https://bloom.sehaz.space"
                   target="_blank"
                   rel="noreferrer"
                   className="text-[#6e6e73] no-underline hover:text-[#f5f5f7]"
