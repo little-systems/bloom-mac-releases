@@ -65,7 +65,7 @@ export const KEYNOTE_ACTS: KeynoteAct[] = [
     id: "music",
     shortLabel: "Music & Lyrics",
     headline: "Your music, live.",
-    caption: "Compact and Classic players, 5-band Core Audio FFT, and synced LRCLIB lyrics that detach like liquid.",
+    caption: "Compact and Classic players, an animated visualizer, and synced LRCLIB lyrics that detach like liquid.",
     start: 0.33,
     end: 0.48,
     camera: { scale: 1.04, yPercent: -6 },

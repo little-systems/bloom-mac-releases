@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Press kit — Bloom for Mac</title>
+    <meta
+      name="description"
+      content="Fact sheet, descriptions, real screenshots and brand assets for Bloom for Mac."
+    />
+    <link rel="canonical" href="%SITE_URL%/press/" />
+    <link rel="icon" type="image/svg+xml" href="/brand/bloom-mark.svg" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="stylesheet" href="/src/pages.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/"><img src="/brand/bloom-mark.svg" alt="" />Bloom for Mac</a>
+      <nav aria-label="Site">
+        <a href="/">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/press/" aria-current="page">Press</a>
+        <a href="/support/">Support</a>
+      </nav>
+    </header>
+
+    <main class="wide">
+      <h1>Press kit</h1>
+      <p class="lede">
+        Everything you need to write about Bloom for Mac. Every screenshot here is a real capture
+        of Bloom %RELEASE_VERSION% running on a MacBook, not a mockup.
+      </p>
+
+      <h2>Fact sheet</h2>
+      <dl class="table">
+        <div class="row"><dt>Name</dt><dd>Bloom for Mac</dd></div>
+        <div class="row"><dt>Made by</dt><dd>little systems</dd></div>
+        <div class="row"><dt>Current version</dt><dd>%RELEASE_VERSION% (build %RELEASE_BUILD%)</dd></div>
+        <div class="row"><dt>Price</dt><dd>Free. No account, ads, subscription or in-app purchases. Free, but not open source.</dd></div>
+        <div class="row"><dt>Requirements</dt><dd>macOS %RELEASE_MIN_OS% or later, Apple silicon</dd></div>
+        <div class="row"><dt>Built with</dt><dd>Swift 6, SwiftUI and AppKit. No Electron, no web views.</dd></div>
+        <div class="row"><dt>Download</dt><dd><a href="%RELEASE_DMG_URL%">%RELEASE_DMG_NAME%</a> (%RELEASE_DMG_SIZE%) · <a href="/changelog/">Changelog</a></dd></div>
+        <div class="row"><dt>Also on</dt><dd><a href="https://bloom.sehaz.space">Windows</a> · <a href="https://github.com/little-systems/bloom-dots">Linux (Arch and Hyprland)</a></dd></div>
+      </dl>
+
+      <h2>Descriptions</h2>
+      <h3>One line</h3>
+      <p>Bloom turns the area around your MacBook's notch into a living Island for music, coding agents and quick controls.</p>
+      <h3>Short</h3>
+      <p>
+        Bloom for Mac is a free, native Island for the top of your screen. It shows what's playing
+        with synced lyrics, keeps an eye on Claude Code, Codex and OpenCode, replaces the volume and
+        brightness indicators, and adds a file Shelf, Calendar with a focus timer, connected devices
+        and System Stats. On displays without a notch it becomes a floating pill.
+      </p>
+      <h3>Long</h3>
+      <p>
+        Bloom for Mac wraps the MacBook notch in an Island that grows into whatever you need. Music
+        shows artwork, a visualizer and synced lyrics from LRCLIB that can detach from the notch, with
+        a per-app sound mixer and an optional Lock Screen music widget. Coding agents (Claude Code,
+        Codex and OpenCode) report their progress and requests through local hooks that never leave
+        the Mac. The Island also replaces the macOS volume, brightness and keyboard-light indicators,
+        and holds a file Shelf, Calendar with a focus timer, connected devices with battery levels,
+        and opt-in Clipboard History and System Stats.
+      </p>
+      <p>
+        It's written in Swift 6 with SwiftUI and AppKit, supports Liquid Glass, and asks for each
+        permission only when you use the feature that needs it. Bloom has no accounts, analytics or
+        telemetry. It's free, but it isn't open source.
+      </p>
+
+      <h2>Screenshots</h2>
+      <p class="note">Click any image for the full-resolution PNG. Island captures have transparent backgrounds.</p>
+      <div class="shots">
+        <figure class="shot island">
+          <a href="/press/island-calendar-timer.png"><img src="/press/island-calendar-timer.png" alt="The Island opened to Calendar and a 50-minute focus timer." loading="lazy" /></a>
+          <figcaption>Calendar and focus timer</figcaption>
+        </figure>
+        <figure class="shot island">
+          <a href="/press/island-system-stats.png"><img src="/press/island-system-stats.png" alt="The Island's System Stats panel with CPU, memory, disk and network usage." loading="lazy" /></a>
+          <figcaption>System Stats</figcaption>
+        </figure>
+        <figure class="shot island">
+          <a href="/press/island-connected-devices.png"><img src="/press/island-connected-devices.png" alt="The Island's Connected devices panel listing This Mac's battery and a USB audio device." loading="lazy" /></a>
+          <figcaption>Connected devices</figcaption>
+        </figure>
+        <figure class="shot island">
+          <a href="/press/island-agent-strip.png"><img src="/press/island-agent-strip.png" alt="The resting Island showing Claude Code's activity beside the notch." loading="lazy" /></a>
+          <figcaption>Claude Code activity around the notch</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="/press/settings-appearance.png"><img src="/press/settings-appearance.png" alt="Bloom's Appearance settings with Island Style and Liquid Glass controls." loading="lazy" /></a>
+          <figcaption>Settings: Appearance</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="/press/settings-integrations.png"><img src="/press/settings-integrations.png" alt="Bloom's Integrations settings listing Claude Code, Codex and OpenCode." loading="lazy" /></a>
+          <figcaption>Settings: Integrations</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="/press/settings-music.png"><img src="/press/settings-music.png" alt="Bloom's Music settings." loading="lazy" /></a>
+          <figcaption>Settings: Music</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="/press/settings-island.png"><img src="/press/settings-island.png" alt="Bloom's Island settings." loading="lazy" /></a>
+          <figcaption>Settings: Island</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="/press/settings-tools.png"><img src="/press/settings-tools.png" alt="Bloom's Tools settings with Clipboard History and System Stats." loading="lazy" /></a>
+          <figcaption>Settings: Tools</figcaption>
+        </figure>
+      </div>
+
+      <h2>Brand assets</h2>
+      <div class="shots brand">
+        <figure class="shot">
+          <a href="/brand/bloom-colorful.png"><img src="/brand/bloom-colorful.png" alt="The Bloom mascot." loading="lazy" /></a>
+          <figcaption>Mascot, PNG 512 px</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="/brand/icon-512.png"><img src="/brand/icon-512.png" alt="The Bloom app icon on black." loading="lazy" /></a>
+          <figcaption>Icon on black, PNG 512 px</figcaption>
+        </figure>
+        <figure class="shot light">
+          <a href="/brand/bloom-mark.svg"><img src="/brand/bloom-mark.svg" alt="The Bloom mark in white." loading="lazy" /></a>
+          <figcaption>Mark, SVG (white)</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="/og-image.png"><img src="/og-image.png" alt="Bloom for Mac banner." loading="lazy" /></a>
+          <figcaption>Banner, PNG 1200 × 630</figcaption>
+        </figure>
+      </div>
+      <p>
+        Please write the name as <strong>Bloom</strong> or <strong>Bloom for Mac</strong>, and the
+        studio as <strong>little systems</strong> in lower case. Don't recolour or distort the mascot.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For questions, reach little systems through
+        <a href="https://github.com/little-systems/bloom-mac-releases/issues">GitHub</a>.
+      </p>
+    </main>
+
+    <footer class="site-footer wide">
+      <span>little systems — little things for the machines we love.</span>
+      <nav aria-label="Footer">
+        <a href="/faq/">FAQ</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+      </nav>
+    </footer>
+  </body>
+</html>

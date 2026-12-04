@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import release from "./src/data/release.json";
 
 /** Static pages, besides the keynote at index.html. Each is `<name>/index.html` and served at `/<name>/`. */
-const PAGES = ["faq", "changelog", "privacy", "support"] as const;
+const PAGES = ["faq", "changelog", "press", "privacy", "support"] as const;
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

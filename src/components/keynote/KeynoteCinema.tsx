@@ -831,6 +831,9 @@ export function KeynoteCinema() {
                 <a href="/changelog/" className="text-[#6e6e73] no-underline hover:text-[#f5f5f7]">
                   Changelog
                 </a>
+                <a href="/press/" className="text-[#6e6e73] no-underline hover:text-[#f5f5f7]">
+                  Press
+                </a>
                 <a href="/privacy/" className="text-[#6e6e73] no-underline hover:text-[#f5f5f7]">
                   Privacy
                 </a>
