@@ -12,7 +12,27 @@
     <link rel="canonical" href="%SITE_URL%/" />
     <link rel="icon" type="image/svg+xml" href="/brand/bloom-mark.svg" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#050507" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Bloom for Mac",
+        "description": "A living Island around your Mac's notch for music and synced lyrics, per-app sound, coding agents, system controls, a file Shelf and more.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS %RELEASE_MIN_OS% or later (Apple silicon)",
+        "softwareVersion": "%RELEASE_VERSION%",
+        "downloadUrl": "%RELEASE_DMG_URL%",
+        "fileSize": "%RELEASE_DMG_SIZE%",
+        "releaseNotes": "%SITE_URL%/changelog/",
+        "image": "%SITE_URL%/og-image.png",
+        "url": "%SITE_URL%/",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "little systems", "url": "https://github.com/little-systems" }
+      }
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Bloom for Mac" />
@@ -65,7 +85,8 @@
         <a href="%RELEASE_ZIP_URL%">ZIP</a>
       </p>
       <p>
-        <a href="%RELEASE_PAGE_URL%">Release notes and checksums</a> ·
+        <a href="/faq/">FAQ</a> ·
+        <a href="/changelog/">Changelog and checksums</a> ·
         <a href="/privacy/">Privacy</a> ·
         <a href="/support/">Support</a>
       </p>

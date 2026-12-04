@@ -5,28 +5,63 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import release from "./src/data/release.json";
 
+/** Static pages, besides the keynote at index.html. Each is `<name>/index.html` and served at `/<name>/`. */
+const PAGES = ["faq", "changelog", "privacy", "support"] as const;
+
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const megabytes = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+
 /**
- * Fills %KEY% placeholders in the HTML pages. Social previews need absolute URLs:
- * set SITE_URL (for example in .env.production) to the public origin before deploying.
- * Without it the tags fall back to root-relative paths and the canonical link is left out.
+ * Fills %KEY% placeholders in the HTML pages from release.json, and writes robots.txt and
+ * sitemap.xml at build time. Social previews and the sitemap need absolute URLs: set SITE_URL
+ * (for example in .env.production) to the public origin before deploying. Without it the tags
+ * fall back to root-relative paths, the canonical links are left out, and no sitemap is written.
  */
 function siteValues(origin: string): Plugin {
   const base = origin.replace(/\/+$/, "");
-  // The static, no-JavaScript copy in the HTML pages reads the same release manifest as the app.
   const values: Record<string, string> = {
     SITE_URL: base,
     RELEASE_VERSION: release.version,
+    RELEASE_BUILD: String(release.buildNumber),
     RELEASE_MIN_OS: release.minimumSystemVersion.replace(/\.0$/, ""),
+    RELEASE_REPO: release.distributionRepo,
     RELEASE_DMG_URL: release.dmg.url,
+    RELEASE_DMG_NAME: release.dmg.filename,
+    RELEASE_DMG_SIZE: megabytes(release.dmg.bytes),
+    RELEASE_DMG_SHA: release.dmg.sha256,
     RELEASE_ZIP_URL: release.zip.url,
+    RELEASE_ZIP_NAME: release.zip.filename,
+    RELEASE_ZIP_SIZE: megabytes(release.zip.bytes),
+    RELEASE_ZIP_SHA: release.zip.sha256,
     RELEASE_PAGE_URL: release.releasePageUrl,
     RELEASE_APPCAST_URL: release.appcastUrl,
+    RELEASE_CHANGES_HTML: release.changes
+      .map((line) => `        <li>${escapeHtml(line)}</li>`)
+      .join("\n"),
   };
   return {
     name: "bloom-site-values",
     transformIndexHtml(html) {
       const filled = html.replace(/%([A-Z_]+)%/g, (match, key: string) => values[key] ?? match);
       return base ? filled : filled.replace(/\s*<link rel="canonical"[^>]*>/, "");
+    },
+    generateBundle() {
+      const robots = ["User-agent: *", "Allow: /"];
+      if (base) {
+        const urls = ["/", ...PAGES.map((page) => `/${page}/`)];
+        const sitemap = [
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+          ...urls.map((path) => `  <url><loc>${base}${path}</loc></url>`),
+          "</urlset>",
+          "",
+        ].join("\n");
+        this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap });
+        robots.push(`Sitemap: ${base}/sitemap.xml`);
+      }
+      this.emitFile({ type: "asset", fileName: "robots.txt", source: robots.join("\n") + "\n" });
     },
   };
 }
@@ -41,8 +76,15 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: {
           main: resolve(root, "index.html"),
-          privacy: resolve(root, "privacy/index.html"),
-          support: resolve(root, "support/index.html"),
+          notFound: resolve(root, "404.html"),
+          ...Object.fromEntries(PAGES.map((page) => [page, resolve(root, `${page}/index.html`)])),
+        },
+        output: {
+          // Long-lived vendor chunks, so a site update doesn't re-download React and Framer Motion.
+          manualChunks: {
+            react: ["react", "react-dom", "react-dom/client", "scheduler"],
+            motion: ["framer-motion"],
+          },
         },
       },
     },

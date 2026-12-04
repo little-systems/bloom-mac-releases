@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Download, Play, RotateCcw } from "lucide-react";
 import {
@@ -11,11 +11,17 @@ import {
 import { keynoteAudio } from "../../lib/keynoteAudio";
 import { BLOOM_EASE, prefersReducedMotion } from "../../lib/motion";
 import type { GlassPresetMode } from "../island/BloomIsland1to1";
-import { CinemaMacBook } from "./CinemaMacBook";
 import { PixarBloomLogo } from "./PixarBloomLogo";
 import { TimelineScrubber } from "./TimelineScrubber";
-import { SpecsDrawer } from "./SpecsDrawer";
 import release from "../../data/release.json";
+
+// The MacBook stage and the Specs drawer load in their own chunks, so the hero paints first.
+const CinemaMacBook = lazy(() =>
+  import("./CinemaMacBook").then((module) => ({ default: module.CinemaMacBook })),
+);
+const SpecsDrawer = lazy(() =>
+  import("./SpecsDrawer").then((module) => ({ default: module.SpecsDrawer })),
+);
 
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -29,6 +35,9 @@ export function KeynoteCinema() {
   const [isPlayingFilm, setIsPlayingFilm] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [specsOpen, setSpecsOpen] = useState(false);
+  // The drawer's chunk loads on first open, then stays mounted for its exit animation.
+  const [specsMounted, setSpecsMounted] = useState(false);
+  if (specsOpen && !specsMounted) setSpecsMounted(true);
   const [isLockPlaying, setIsLockPlaying] = useState(true);
 
   const [manualGlass, setManualGlass] = useState<GlassPresetMode | null>(null);
@@ -399,27 +408,29 @@ export function KeynoteCinema() {
             willChange: "opacity, transform",
           }}
         >
-          <CinemaMacBook
-            actId={act.id}
-            cameraScale={camera.scale}
-            cameraYPercent={camera.yPercent}
-            refractionGridOpacity={blends.refractionGridOpacity}
-            lockScreenOpacity={blends.lockScreenOpacity}
-            glassPreset={effectiveGlass}
-            activeSceneId={effectiveSceneId}
-            sceneTrigger={sceneTrigger}
-            pinOpen={false}
-            activeAgentOverride={activeAgent}
-            externalAction={externalAction}
-            onUserInteract={handleUserInteract}
-            onSceneFeedback={setLiveHint}
-            shelfFlightActive={shelfFlightActive}
-            isLockPlaying={isLockPlaying}
-            onToggleLockPlay={() => {
-              handleUserInteract();
-              setIsLockPlaying((p) => !p);
-            }}
-          />
+          <Suspense fallback={null}>
+            <CinemaMacBook
+              actId={act.id}
+              cameraScale={camera.scale}
+              cameraYPercent={camera.yPercent}
+              refractionGridOpacity={blends.refractionGridOpacity}
+              lockScreenOpacity={blends.lockScreenOpacity}
+              glassPreset={effectiveGlass}
+              activeSceneId={effectiveSceneId}
+              sceneTrigger={sceneTrigger}
+              pinOpen={false}
+              activeAgentOverride={activeAgent}
+              externalAction={externalAction}
+              onUserInteract={handleUserInteract}
+              onSceneFeedback={setLiveHint}
+              shelfFlightActive={shelfFlightActive}
+              isLockPlaying={isLockPlaying}
+              onToggleLockPlay={() => {
+                handleUserInteract();
+                setIsLockPlaying((p) => !p);
+              }}
+            />
+          </Suspense>
         </div>
 
         {/* Seamless Overlapping Blur-Dissolve Caption Band (zero blank-blink gap between acts!) */}
@@ -814,6 +825,12 @@ export function KeynoteCinema() {
                 aria-label="Footer"
                 className="flex flex-wrap items-center justify-center gap-5 text-[12px] text-[#6e6e73]"
               >
+                <a href="/faq/" className="text-[#6e6e73] no-underline hover:text-[#f5f5f7]">
+                  FAQ
+                </a>
+                <a href="/changelog/" className="text-[#6e6e73] no-underline hover:text-[#f5f5f7]">
+                  Changelog
+                </a>
                 <a href="/privacy/" className="text-[#6e6e73] no-underline hover:text-[#f5f5f7]">
                   Privacy
                 </a>
@@ -892,7 +909,11 @@ export function KeynoteCinema() {
         />
       </div>
 
-      <SpecsDrawer open={specsOpen} onClose={() => setSpecsOpen(false)} />
+      {specsMounted && (
+        <Suspense fallback={null}>
+          <SpecsDrawer open={specsOpen} onClose={() => setSpecsOpen(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

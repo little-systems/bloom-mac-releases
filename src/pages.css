@@ -213,3 +213,18 @@ code {
     grid-template-columns: 1fr;
   }
 }
+
+.muted {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+main.centered {
+  text-align: center;
+  padding-top: 96px;
+}
+
+main.centered .mascot {
+  display: block;
+  margin: 0 auto 28px;
+}

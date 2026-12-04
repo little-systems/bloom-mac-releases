@@ -185,12 +185,10 @@ export function SpecsDrawer({ open, onClose }: SpecsDrawerProps) {
                     v{release.version} Release Notes
                   </span>
                   <a
-                    href={release.releasePageUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                    href="/changelog/"
                     className="text-[12px] text-[#2997ff] hover:underline"
                   >
-                    GitHub Release →
+                    Full changelog →
                   </a>
                 </div>
                 <ul className="mt-2.5 space-y-1.5 text-[12.5px] text-[#86868b]">

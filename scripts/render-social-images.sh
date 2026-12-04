@@ -1,5 +1,6 @@
 #!/bin/sh
-# Renders public/og-image.png (1200x630) and public/brand/apple-touch-icon.png (180x180)
+# Renders public/og-image.png (1200x630), public/brand/apple-touch-icon.png (180x180)
+# and the web manifest icons public/brand/icon-192.png and icon-512.png
 # with headless Google Chrome. Run after a release bumps src/data/release.json.
 set -eu
 cd "$(dirname "$0")/.."
@@ -15,5 +16,7 @@ render() {
 }
 render 1200,630 public/og-image.png scripts/social/.card.rendered.html
 render 180,180 public/brand/apple-touch-icon.png scripts/social/icon.html
+render 192,192 public/brand/icon-192.png scripts/social/icon.html
+render 512,512 public/brand/icon-512.png scripts/social/icon.html
 rm -f scripts/social/.card.rendered.html
-echo "Rendered og-image.png for v$VERSION and apple-touch-icon.png"
+echo "Rendered og-image.png for v$VERSION, apple-touch-icon.png and the manifest icons"
