@@ -1,0 +1,83 @@
+name: Bug report
+description: Something in Bloom for Mac isn't working as expected
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Search open and closed issues first, and check the [FAQ](https://bloom-for-mac.vercel.app/faq/).
+        Please leave out anything private, such as calendar events, clipboard contents or file names,
+        unless it's needed to show the problem.
+
+  - type: input
+    id: bloom-version
+    attributes:
+      label: Bloom version
+      description: "Bloom Settings → About (e.g. 1.2.0)"
+      placeholder: "1.2.0"
+    validations:
+      required: true
+
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      description: " → About This Mac"
+      placeholder: "macOS 27.2"
+    validations:
+      required: true
+
+  - type: input
+    id: mac-model
+    attributes:
+      label: Mac model
+      description: "Does the display have a notch? Are you using an external display?"
+      placeholder: "MacBook Air M4, built-in display with a notch"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Which part of Bloom?
+      options:
+        - Island (opening, closing, motion, glass)
+        - Music, lyrics or sound mixer
+        - Coding agents (Claude Code, Codex, OpenCode)
+        - Volume, brightness or keyboard-light indicators
+        - Calendar or focus timer
+        - Shelf
+        - Connected devices
+        - Clipboard History or System Stats
+        - Settings
+        - Install, first launch or updates
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What went wrong, and what did you expect instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Play a song in Music
+        2. Open Lyrics from the Island
+        3. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or a screen recording
+      description: A short recording helps a lot with motion and Island issues. Drag files here.

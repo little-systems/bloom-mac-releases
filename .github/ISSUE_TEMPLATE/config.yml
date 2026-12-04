@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Website, FAQ and support
+    url: https://bloom-for-mac.vercel.app/support/
+    about: Installation help, first-launch steps and answers to common questions.
+  - name: Bloom for Windows
+    url: https://github.com/little-systems/bloom/issues
+    about: Issues with Bloom on Windows belong in its own repository.
+  - name: Bloom for Linux
+    url: https://github.com/little-systems/bloom-dots/issues
+    about: Issues with Bloom on Arch Linux and Hyprland belong in its own repository.

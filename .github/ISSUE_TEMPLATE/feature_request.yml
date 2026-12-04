@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest an idea for Bloom for Mac
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Search open and closed issues first. Bloom shares its design across Windows, Linux and Mac,
+        so describing the problem you want solved helps us keep the behavior consistent.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like Bloom to do?
+      description: The problem you're trying to solve, and what you'd like to happen.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Bloom?
+      options:
+        - Island
+        - Music
+        - Coding agents
+        - Controls and indicators
+        - Calendar or focus timer
+        - Shelf
+        - Connected devices
+        - Tools
+        - Settings
+        - Something new
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Mockups, examples from other apps, or how Bloom for Windows or Linux handles it.
