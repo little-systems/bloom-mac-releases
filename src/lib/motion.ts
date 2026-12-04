@@ -48,3 +48,12 @@ export const VIEWPORT_ONCE = {
   once: true,
   amount: 0.2 as const,
 };
+
+/** True when the visitor asks the OS for reduced motion. Read at call time, so it follows changes. */
+export function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}

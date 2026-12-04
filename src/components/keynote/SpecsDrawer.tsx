@@ -92,10 +92,10 @@ export function SpecsDrawer({ open, onClose }: SpecsDrawerProps) {
                 <dl className="mt-2 divide-y divide-white/[0.08] border-y border-white/[0.08]">
                   {[
                     ["Architecture", "Swift 6, SwiftUI & AppKit — zero Electron, zero WebViews"],
-                    ["Requirements", `macOS ${release.minimumSystemVersion}+ (notched MacBooks & external displays)`],
+                    ["Requirements", `macOS ${release.minimumSystemVersion.replace(/\.0$/, "")} or later, Apple silicon. Wraps the notch; a floating pill on displays without one`],
                     ["Privacy", "Zero telemetry, zero accounts, local 0600 storage, per-feature permissions"],
                     ["Updates", "Sparkle 2 with EdDSA verification; permissions survive updates"],
-                    ["License", "Free & GPL-3.0 · Portable bloom-* settings (Windows & Linux)"],
+                    ["License", "Free to use · Portable bloom-* settings (Windows & Linux)"],
                   ].map(([k, v]) => (
                     <div key={k} className="grid grid-cols-3 gap-3 py-3">
                       <dt className="text-[#86868b]">{k}</dt>
@@ -152,8 +152,8 @@ export function SpecsDrawer({ open, onClose }: SpecsDrawerProps) {
                   First launch on macOS (Open Anyway)
                 </div>
                 <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#86868b]">
-                  Bloom is free, GPL-3.0, and signed with one long-lived self-signed release
-                  identity instead of a paid Apple Developer account:
+                  Bloom is free and signed with one long-lived self-signed release identity
+                  instead of a paid Apple Developer account:
                 </p>
                 <ol className="mt-2.5 list-decimal space-y-1 pl-4 text-[12.5px] text-[#f5f5f7]/85">
                   <li>Drag Bloom from the DMG into Applications and open it once.</li>
@@ -168,6 +168,14 @@ export function SpecsDrawer({ open, onClose }: SpecsDrawerProps) {
                 >
                   Apple&apos;s official macOS guide →
                 </a>
+                <div className="mt-1.5 flex flex-wrap gap-x-4 text-[12px]">
+                  <a href="/support/" className="text-[#2997ff] hover:underline">
+                    Still stuck? Get support →
+                  </a>
+                  <a href="/privacy/" className="text-[#2997ff] hover:underline">
+                    What Bloom can access →
+                  </a>
+                </div>
               </div>
 
               {/* Release Notes */}

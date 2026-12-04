@@ -9,7 +9,7 @@ import {
   resolveAct,
 } from "../../lib/keynote";
 import { keynoteAudio } from "../../lib/keynoteAudio";
-import { BLOOM_EASE } from "../../lib/motion";
+import { BLOOM_EASE, prefersReducedMotion } from "../../lib/motion";
 import type { GlassPresetMode } from "../island/BloomIsland1to1";
 import { CinemaMacBook } from "./CinemaMacBook";
 import { PixarBloomLogo } from "./PixarBloomLogo";
@@ -103,7 +103,7 @@ export function KeynoteCinema() {
       const maxScroll = Math.max(1, el.scrollHeight - window.innerHeight);
       const destY = Math.round(Math.max(0, Math.min(1, target)) * maxScroll);
       const startY = window.scrollY;
-      if (durationMs <= 0 || Math.abs(destY - startY) < 2) {
+      if (durationMs <= 0 || prefersReducedMotion() || Math.abs(destY - startY) < 2) {
         window.scrollTo(0, destY);
         return;
       }
@@ -164,6 +164,14 @@ export function KeynoteCinema() {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === "Escape" && specsOpen) {
         setSpecsOpen(false);
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      // Leave Space and the arrows to focused controls (buttons, links, tabs, sliders).
+      if (
+        e.target instanceof Element &&
+        e.target.closest('a, button, select, [contenteditable="true"], [role="slider"], [role="tab"]')
+      ) {
         return;
       }
       if (e.key === " ") {
@@ -289,8 +297,24 @@ export function KeynoteCinema() {
     setSceneTrigger((n) => n + 1);
   };
 
+  const minimumOs = release.minimumSystemVersion.replace(/\.0$/, "");
   const dmgMb = (release.dmg.bytes / (1024 * 1024)).toFixed(1);
   const zipMb = (release.zip.bytes / (1024 * 1024)).toFixed(1);
+
+  const finaleDownloadRef = useRef<HTMLAnchorElement>(null);
+  const handleSkipToDownload = () => {
+    setIsPlayingFilm(false);
+    scrollToProgress(1, 0);
+    // The finale curtain mounts once the eased stage catches up with the scroll; focus its
+    // download link then (up to about 2 s).
+    let tries = 0;
+    const focusDownload = () => {
+      const link = finaleDownloadRef.current;
+      if (link) link.focus({ preventScroll: true });
+      else if (tries++ < 40) window.setTimeout(focusDownload, 50);
+    };
+    window.setTimeout(focusDownload, 50);
+  };
 
   const handlePixarComplete = useCallback(() => {
     setHeroRevealed(true);
@@ -301,6 +325,17 @@ export function KeynoteCinema() {
 
   return (
     <div ref={trackContainerRef} className="relative h-[900vh] bg-black text-[#f5f5f7]">
+      <a
+        href="#download"
+        onClick={(e) => {
+          e.preventDefault();
+          handleSkipToDownload();
+        }}
+        className="sr-only rounded-full bg-[#f5f5f7] px-4 py-2 text-[13px] font-medium text-black no-underline focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50"
+      >
+        Skip to download
+      </a>
+
       {/* Minimal Top Bar — held until Pixar logo intro locks in place */}
       <header
         className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between px-6 transition-all duration-700 sm:px-10"
@@ -328,7 +363,7 @@ export function KeynoteCinema() {
           <span className="text-[#86868b]">Bloom</span>
         </a>
 
-        <div className="flex items-center gap-5">
+        <nav aria-label="Primary" className="flex items-center gap-5">
           <button
             type="button"
             onClick={() => {
@@ -346,11 +381,14 @@ export function KeynoteCinema() {
           >
             Download
           </a>
-        </div>
+        </nav>
       </header>
 
       {/* Pinned 100vh Continuous Cinema Viewport */}
-      <div className="sticky top-0 flex h-screen w-full flex-col items-center justify-start overflow-hidden bg-black px-4 pt-[72px] sm:justify-center sm:px-8 sm:pt-0 [@media(max-height:560px)]:justify-start [@media(max-height:560px)]:pt-[60px]">
+      <main
+        id="keynote"
+        aria-label="Bloom for Mac keynote"
+        className="sticky top-0 flex h-screen w-full flex-col items-center justify-start overflow-hidden bg-black px-4 pt-[72px] sm:justify-center sm:px-8 sm:pt-0 [@media(max-height:560px)]:justify-start [@media(max-height:560px)]:pt-[60px]">
         {/* Continuously Cross-Dissolving Zooming MacBook Stage */}
         <div
           className="w-full"
@@ -678,6 +716,16 @@ export function KeynoteCinema() {
                 <span>Download v{release.version}</span>
               </a>
             </div>
+
+            <p
+              className="mt-5 text-[12.5px] tracking-[-0.005em] text-[#6e6e73] transition-opacity duration-700"
+              style={{
+                opacity: heroRevealed ? 1 : 0,
+                transitionDelay: heroRevealed ? "360ms" : "0ms",
+              }}
+            >
+              Free · macOS {minimumOs} or later · Apple silicon
+            </p>
           </div>
         )}
 
@@ -701,12 +749,14 @@ export function KeynoteCinema() {
               Bloom for Mac.
             </h2>
             <p className="mt-4 max-w-[42ch] text-[16px] leading-[1.5] text-[#86868b]">
-              Native Swift 6 for macOS {release.minimumSystemVersion}+. Free, open source, and ready
+              Native Swift 6 for macOS {minimumOs} or later on Apple silicon. Free, and ready
               for your notch.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <a
+                id="download"
+                ref={finaleDownloadRef}
                 href={release.dmg.url}
                 className="inline-flex h-11 items-center gap-2 rounded-full bg-[#f5f5f7] px-6 text-[14.5px] font-medium text-black no-underline transition-opacity hover:opacity-90"
               >
@@ -743,7 +793,7 @@ export function KeynoteCinema() {
             </div>
 
             {/* little systems Studio Signature */}
-            <div className="mt-16 flex flex-col items-center gap-3 border-t border-white/[0.06] pt-8">
+            <footer className="mt-16 flex flex-col items-center gap-3 border-t border-white/[0.06] pt-8">
               <a
                 href="https://github.com/little-systems"
                 target="_blank"
@@ -760,7 +810,16 @@ export function KeynoteCinema() {
                   — little things for the machines we love.
                 </span>
               </a>
-              <div className="flex flex-wrap items-center justify-center gap-5 text-[12px] text-[#6e6e73]">
+              <nav
+                aria-label="Footer"
+                className="flex flex-wrap items-center justify-center gap-5 text-[12px] text-[#6e6e73]"
+              >
+                <a href="/privacy/" className="text-[#6e6e73] no-underline hover:text-[#f5f5f7]">
+                  Privacy
+                </a>
+                <a href="/support/" className="text-[#6e6e73] no-underline hover:text-[#f5f5f7]">
+                  Support
+                </a>
                 <a
                   href={release.releasePageUrl}
                   target="_blank"
@@ -793,11 +852,15 @@ export function KeynoteCinema() {
                 >
                   Linux
                 </a>
-              </div>
-            </div>
+              </nav>
+            </footer>
           </div>
         )}
-      </div>
+
+        <p className="sr-only" aria-live="polite">
+          {`Chapter ${act.index + 1} of ${KEYNOTE_ACTS.length}: ${act.headline}`}
+        </p>
+      </main>
 
       {/* Whisper-minimal Bottom Timeline Player — held until Pixar logo intro settles */}
       <div

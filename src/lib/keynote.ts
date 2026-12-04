@@ -115,7 +115,7 @@ export const KEYNOTE_ACTS: KeynoteAct[] = [
     id: "finale",
     shortLabel: "Lock Screen & Get Bloom",
     headline: "One more thing.",
-    caption: "Lock Screen Music on macOS 27—and free, open-source Bloom for Mac v1.2.0.",
+    caption: "Lock Screen Music on macOS 27—and Bloom for Mac v1.2.0, free to download.",
     start: 0.91,
     end: 1.0,
     camera: { scale: 0.96, yPercent: -5 },
