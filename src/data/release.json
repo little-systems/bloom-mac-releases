@@ -1,38 +1,28 @@
 {
-  "version": "1.2.0",
-  "buildNumber": 141,
+  "version": "1.2.1",
+  "buildNumber": 190,
   "minimumSystemVersion": "27.0",
   "distributionRepo": "little-systems/bloom-mac-releases",
-  "releasePageUrl": "https://github.com/little-systems/bloom-mac-releases/releases/tag/v1.2.0",
+  "releasePageUrl": "https://github.com/little-systems/bloom-mac-releases/releases/tag/v1.2.1",
   "appcastUrl": "https://github.com/little-systems/bloom-mac-releases/releases/latest/download/appcast.xml",
   "sparklePublicKey": "MIXGh++K8Plo9Z/vHp3zYL/qCifMMSWfSUICsf7vmIo=",
   "hasLiveCaptures": false,
   "dmg": {
-    "filename": "Bloom-1.2.0.dmg",
-    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.2.0/Bloom-1.2.0.dmg",
-    "bytes": 13753236,
-    "sha256": "9c6a2fc9397165991d4d6b711c2fac7cab215fc63d7d9f312012324d26865204"
+    "filename": "Bloom-1.2.1.dmg",
+    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.2.1/Bloom-1.2.1.dmg",
+    "bytes": 13749256,
+    "sha256": "82b6bdc4af4a060cb24a77d61c7713ce6438394cee7e13cff76de1347b96ff8a"
   },
   "zip": {
-    "filename": "Bloom-1.2.0.zip",
-    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.2.0/Bloom-1.2.0.zip",
-    "bytes": 11419616,
-    "sha256": "8e12bb72747f565e226ceb90578eeef890e5bb1bcb6a039227d09e9deac05d58"
+    "filename": "Bloom-1.2.1.zip",
+    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.2.1/Bloom-1.2.1.zip",
+    "bytes": 11415028,
+    "sha256": "a6e1a1fbaa80144a52d572958299dde196d4da86a8ff2b83a8dfc2eeb439da0f"
   },
-  "appcastSha256": "1624ff082562482e13e08e99cd59d9223f959e5003cdaafc3ca12cd9ffc94b78",
+  "appcastSha256": "2f20a3cd8b1970886b9d0ed950711a2c8b67036ff5f1cf2c8cdcafddefb9a199",
   "changes": [
-    "Tour the Island controls and the new sound and agent features (#62)",
-    "Add PR checks and a keyless release pipeline (#61)",
-    "Phase 2: sound mixer and Plan 3 conclusion (#60)",
-    "Bloom Mac Phase 1: deferred medium features (#59)",
-    "Test Calendar Reminders filtering, grouping, snooze and timing (#58)",
-    "Add an optional Lock Screen music widget (#57)",
-    "Plan 3: Island controls for volume, brightness and keyboard light; Liquid Glass sliders (#56)",
-    "Add local agent request details (#55)",
-    "Add an on-demand System Stats panel (#54)",
-    "Add provider-gated media controls (#53)",
-    "Add opt-in Clipboard History (#52)",
-    "Finish Bloom Mac small features (#51)",
-    "Add Shelf quick actions and keyboard controls (#50)"
+    "Bloom now costs almost nothing to leave running: about 0 % CPU while idle (was 13.8 %), under 2 % while music plays (was 11.9 %), and memory stays around 32 MB instead of growing over long sessions (#66)",
+    "The volume slider drags smoothly, the scrolling song title no longer works the CPU, and Settings frees its memory when you close it (#66)",
+    "Bloom for Mac is now distributed under the Bloom for Mac freeware licence (#65)"
   ]
 }
