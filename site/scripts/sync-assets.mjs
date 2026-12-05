@@ -3,7 +3,12 @@ import path from "node:path";
 import crypto from "node:crypto";
 
 const siteRoot = path.resolve(import.meta.dirname, "..");
-const macRoot = path.resolve(siteRoot, "../bloom-mac");
+// The private bloom-mac checkout: BLOOM_MAC_DIR, or a sibling of this repository (site/ lives in bloom-mac-releases).
+const macRoot = path.resolve(process.env.BLOOM_MAC_DIR || path.join(siteRoot, "../../bloom-mac"));
+if (!fs.existsSync(path.join(macRoot, "Sources"))) {
+  console.error(`No bloom-mac checkout at ${macRoot}. Set BLOOM_MAC_DIR to sync brand and device assets.`);
+  process.exit(1);
+}
 const checkMode = process.argv.includes("--check");
 
 function sha256File(filePath) {
@@ -81,83 +86,14 @@ syncFile(
   path.join(siteRoot, "public/legal/third-party-notices.txt")
 );
 
-// 5. Release metadata from bloom-mac
-const version = fs.readFileSync(path.join(macRoot, "VERSION"), "utf8").trim();
-const releaseDir = path.join(macRoot, "build/release", `v${version}`);
-const distEnv = fs.readFileSync(path.join(macRoot, "scripts/release/distribution.env"), "utf8");
-const repoMatch = distEnv.match(/BLOOM_DISTRIBUTION_REPO="([^"]+)"/);
-const pubKeyMatch = distEnv.match(/BLOOM_UPDATE_PUBLIC_KEY="([^"]+)"/);
-const distributionRepo = repoMatch ? repoMatch[1] : "little-systems/bloom-mac-releases";
-const sparklePublicKey = pubKeyMatch ? pubKeyMatch[1] : "";
-
-const shaLines = fs
-  .readFileSync(path.join(releaseDir, "SHA256SUMS"), "utf8")
-  .trim()
-  .split("\n")
-  .map((line) => line.trim().split(/\s+/));
-
-const checksums = {};
-for (const [hash, name] of shaLines) {
-  if (hash && name) checksums[name] = hash;
-}
-
-const appcastXml = fs.readFileSync(path.join(releaseDir, "appcast.xml"), "utf8");
-const buildMatch = appcastXml.match(/<sparkle:version>(\d+)<\/sparkle:version>/);
-const minOsMatch = appcastXml.match(/<sparkle:minimumSystemVersion>([^<]+)<\/sparkle:minimumSystemVersion>/);
-const buildNumber = buildMatch ? Number(buildMatch[1]) : 141;
-const minimumSystemVersion = minOsMatch ? minOsMatch[1] : "27.0";
-
-const dmgName = `Bloom-${version}.dmg`;
-const zipName = `Bloom-${version}.zip`;
-const dmgBytes = fs.statSync(path.join(releaseDir, dmgName)).size;
-const zipBytes = fs.statSync(path.join(releaseDir, zipName)).size;
-
-const releaseNotesRaw = fs.readFileSync(path.join(releaseDir, "release-notes.md"), "utf8");
-const changes = releaseNotesRaw
-  .split("\n")
-  .map((line) => line.trim())
-  .filter((line) => line.startsWith("- "))
-  .map((line) => line.slice(2).trim());
-
-const baseDownload = `https://github.com/${distributionRepo}/releases/download/v${version}`;
-
-const hasLiveCaptures =
-  fs.existsSync(path.join(siteRoot, "public/captures/bloom-v1.2-island.png")) &&
-  fs.existsSync(path.join(siteRoot, "public/captures/bloom-v1.2-settings.png"));
-
-const releaseData = {
-  version,
-  buildNumber,
-  minimumSystemVersion,
-  distributionRepo,
-  releasePageUrl: `https://github.com/${distributionRepo}/releases/tag/v${version}`,
-  appcastUrl: `https://github.com/${distributionRepo}/releases/latest/download/appcast.xml`,
-  sparklePublicKey,
-  hasLiveCaptures,
-  dmg: {
-    filename: dmgName,
-    url: `${baseDownload}/${dmgName}`,
-    bytes: dmgBytes,
-    sha256: checksums[dmgName] || "",
-  },
-  zip: {
-    filename: zipName,
-    url: `${baseDownload}/${zipName}`,
-    bytes: zipBytes,
-    sha256: checksums[zipName] || "",
-  },
-  appcastSha256: checksums["appcast.xml"] || "",
-  changes,
-};
-
-syncText(JSON.stringify(releaseData, null, 2) + "\n", path.join(siteRoot, "src/data/release.json"));
+// Release data (src/data/release.json) comes from the published GitHub release: see sync-release.mjs.
 
 if (checkMode) {
   if (diffs.length > 0) {
     console.error("Assets out of sync:\n" + diffs.map((d) => `  - ${d}`).join("\n"));
     process.exit(1);
   }
-  console.log(`All Bloom for Mac v${version} assets and release metadata are in sync.`);
+  console.log("Brand, agent, device and licence assets match bloom-mac.");
 } else {
-  console.log(`Synced Bloom for Mac v${version} (build ${buildNumber}): brand, agents, ${deviceFiles.length} device assets, the licence, and release.json.`);
+  console.log(`Synced brand, agents, ${deviceFiles.length} device assets and the licence from bloom-mac.`);
 }

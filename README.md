@@ -191,6 +191,10 @@ Want to just say it's cool? A star goes a long way.
 
 ---
 
+The [website](https://bloom-for-mac.vercel.app)'s source lives in [`site/`](site/).
+
+---
+
 Bloom for Mac is free to use, for personal or commercial work, but it isn't open
 source. It comes under the [Bloom for Mac Freeware Licence Agreement](LICENSE.md).
 Bundled open-source components keep their own licences, listed in the
