@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support — Bloom for Mac</title>
+    <meta
+      name="description"
+      content="Install Bloom for Mac, get past the first-launch warning, check your download, and report a problem."
+    />
+    <link rel="canonical" href="%SITE_URL%/support/" />
+    <link rel="icon" type="image/svg+xml" href="/brand/bloom-mark.svg" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="stylesheet" href="/src/pages.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/"><img src="/brand/bloom-mark.svg" alt="" />Bloom for Mac</a>
+      <nav aria-label="Site">
+        <a href="/">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/press/">Press</a>
+        <a href="/support/" aria-current="page">Support</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Support</h1>
+      <p class="lede">Getting Bloom running, and where to go when something isn't right.</p>
+
+      <h2>Requirements</h2>
+      <ul>
+        <li>macOS %RELEASE_MIN_OS% or later.</li>
+        <li>A Mac with Apple silicon.</li>
+        <li>
+          On a MacBook with a notch, the Island wraps the notch. On displays without one, Bloom
+          shows a floating pill at the top of the screen instead.
+        </li>
+      </ul>
+
+      <h2>Install</h2>
+      <ol>
+        <li><a href="%RELEASE_DMG_URL%">Download the DMG</a> (or the <a href="%RELEASE_ZIP_URL%">ZIP</a>).</li>
+        <li>Open it and drag Bloom into Applications.</li>
+        <li>Open Bloom from Applications.</li>
+      </ol>
+
+      <h3>“Bloom can't be opened” on first launch</h3>
+      <p>
+        Bloom is free and signed with its own long-lived release identity rather than a paid Apple
+        Developer account, so macOS asks you to confirm the first launch. If you trust where you
+        downloaded Bloom:
+      </p>
+      <ol>
+        <li>Open System Settings → Privacy &amp; Security.</li>
+        <li>Under Security, choose <strong>Open</strong> next to the Bloom message.</li>
+        <li>Confirm with <strong>Open Anyway</strong>.</li>
+      </ol>
+      <p>
+        You only do this once. Updates are verified by Sparkle and keep the permissions you gave.
+        Apple explains this step in its
+        <a href="https://support.apple.com/en-ie/guide/mac-help/mh40617/27/mac/27">macOS User Guide</a>.
+      </p>
+
+      <h3>Check your download</h3>
+      <p>Compare the SHA-256 checksum in Terminal with the one on the release page:</p>
+      <p><code>shasum -a 256 ~/Downloads/Bloom-%RELEASE_VERSION%.dmg</code></p>
+      <p><a href="%RELEASE_PAGE_URL%">Release %RELEASE_VERSION% notes and checksums</a></p>
+
+      <h2>Permissions</h2>
+      <p>
+        Bloom asks for Calendars, audio capture, Bluetooth, Automation or Accessibility only when you
+        use the feature that needs it. If a panel stays empty, check that Bloom is switched on under
+        System Settings → Privacy &amp; Security. The <a href="/privacy/">Privacy</a> page lists what
+        each one is for.
+      </p>
+
+      <h2>Common questions</h2>
+      <p>
+        The <a href="/faq/">FAQ</a> covers price, updates, Macs without a notch, and
+        <a href="/faq/#uninstall">how to uninstall Bloom</a>.
+      </p>
+
+      <h2>Report a problem or ask a question</h2>
+      <p>
+        Open an issue on GitHub. Include your macOS version, your Mac model and what you expected
+        to happen. Screenshots or a short screen recording help a lot.
+      </p>
+      <a class="button" href="https://github.com/little-systems/bloom-mac-releases/issues">Open an issue on GitHub</a>
+      <p>
+        Please leave out anything private, such as calendar events, clipboard contents or file
+        names, unless it is needed to show the problem.
+      </p>
+
+      <h2>Other platforms</h2>
+      <p>
+        Bloom is also available for <a href="https://bloom.sehaz.space">Windows</a> and for
+        <a href="https://github.com/little-systems/bloom-dots">Linux (Arch and Hyprland)</a>.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <span>little systems — little things for the machines we love.</span>
+      <nav aria-label="Footer">
+        <a href="%RELEASE_PAGE_URL%">Release notes</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/press/">Press</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/license/">Licence</a>
+      </nav>
+    </footer>
+  </body>
+</html>

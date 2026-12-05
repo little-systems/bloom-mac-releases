@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add("js");</script>
+    <title>Bloom for Mac — A living Island around your notch.</title>
+    <meta
+      name="description"
+      content="Bloom for Mac v%RELEASE_VERSION%: a free, native macOS 27 Island around your notch for music, detachable lyrics, per-app sound, coding agents, system controls, a file Shelf, and more."
+    />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <link rel="icon" type="image/svg+xml" href="/brand/bloom-mark.svg" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#050507" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Bloom for Mac",
+        "description": "A living Island around your Mac's notch for music and synced lyrics, per-app sound, coding agents, system controls, a file Shelf and more.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS %RELEASE_MIN_OS% or later (Apple silicon)",
+        "softwareVersion": "%RELEASE_VERSION%",
+        "downloadUrl": "%RELEASE_DMG_URL%",
+        "fileSize": "%RELEASE_DMG_SIZE%",
+        "releaseNotes": "%SITE_URL%/changelog/",
+        "image": "%SITE_URL%/og-image.png",
+        "url": "%SITE_URL%/",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "little systems", "url": "https://github.com/little-systems" }
+      }
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bloom for Mac" />
+    <meta property="og:title" content="Bloom for Mac — A living Island around your notch." />
+    <meta
+      property="og:description"
+      content="Free and native for macOS 27. Music and lyrics, per-app sound, coding agents, system controls and a file Shelf, all in the notch."
+    />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Bloom mascot next to the words Bloom for Mac, a living Island around your notch." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bloom for Mac — A living Island around your notch." />
+    <meta
+      name="twitter:description"
+      content="Free and native for macOS 27. Music and lyrics, per-app sound, coding agents, system controls and a file Shelf, all in the notch."
+    />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
+
+    <style>
+      .js #static-summary { display: none; }
+      #static-summary {
+        max-width: 640px; margin: 0 auto; padding: 72px 24px;
+        font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+        color: #f5f5f7; text-align: center;
+      }
+      #static-summary h1 { font-size: 64px; font-weight: 500; letter-spacing: -0.04em; margin: 0 0 8px; }
+      #static-summary p { color: #86868b; margin: 12px 0; }
+      #static-summary ul { color: #86868b; text-align: left; display: inline-block; margin: 16px 0; padding-left: 20px; }
+      #static-summary a { color: #2997ff; }
+      #static-summary .download a { display: inline-block; margin: 6px; padding: 10px 22px; border-radius: 999px; background: #f5f5f7; color: #000; text-decoration: none; font-weight: 500; }
+      #static-summary .download a + a { background: rgba(255,255,255,0.08); color: #f5f5f7; }
+    </style>
+  </head>
+  <body class="bg-[#050507] text-[#f5f5f7] antialiased selection:bg-white/20 selection:text-white">
+    <section id="static-summary" aria-label="About Bloom for Mac">
+      <h1>Bloom</h1>
+      <p>A living Island for Mac. Version %RELEASE_VERSION%. Free.</p>
+      <p>
+        Bloom turns the area around your MacBook notch into a native Island for music and
+        synced lyrics, per-app sound, coding-agent requests, volume, brightness and keyboard
+        light, connected devices, a file Shelf, Calendar with a focus timer, and opt-in
+        Clipboard History and System Stats.
+      </p>
+      <p><strong>Requires macOS %RELEASE_MIN_OS% or later on a Mac with Apple silicon.</strong> On displays without a notch, Bloom shows a floating pill instead.</p>
+      <p class="download">
+        <a href="%RELEASE_DMG_URL%">Download DMG</a>
+        <a href="%RELEASE_ZIP_URL%">ZIP</a>
+      </p>
+      <p>
+        <a href="/faq/">FAQ</a> ·
+        <a href="/changelog/">Changelog and checksums</a> ·
+        <a href="/press/">Press kit</a> ·
+        <a href="/privacy/">Privacy</a> ·
+        <a href="/support/">Support</a>
+        <a href="/license/">Licence</a>
+      </p>
+      <p>This page plays an interactive keynote when JavaScript is on.</p>
+    </section>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

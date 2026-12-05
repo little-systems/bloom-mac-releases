@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Changelog — Bloom for Mac</title>
+    <meta
+      name="description"
+      content="What changed in each Bloom for Mac release, with downloads and SHA-256 checksums."
+    />
+    <link rel="canonical" href="%SITE_URL%/changelog/" />
+    <link rel="icon" type="image/svg+xml" href="/brand/bloom-mark.svg" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="stylesheet" href="/src/pages.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/"><img src="/brand/bloom-mark.svg" alt="" />Bloom for Mac</a>
+      <nav aria-label="Site">
+        <a href="/">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/changelog/" aria-current="page">Changelog</a>
+        <a href="/press/">Press</a>
+        <a href="/support/">Support</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Changelog</h1>
+      <p class="lede">
+        Bloom updates itself through Sparkle. Every release is also on
+        <a href="https://github.com/%RELEASE_REPO%/releases">GitHub Releases</a>.
+      </p>
+
+      <h2 id="v%RELEASE_VERSION%">Version %RELEASE_VERSION% <span class="muted">· build %RELEASE_BUILD%</span></h2>
+      <p>Requires macOS %RELEASE_MIN_OS% or later on Apple silicon.</p>
+      <ul>
+%RELEASE_CHANGES_HTML%
+      </ul>
+
+      <h3>Downloads</h3>
+      <dl class="table">
+        <div class="row">
+          <dt><a href="%RELEASE_DMG_URL%">%RELEASE_DMG_NAME%</a></dt>
+          <dd>%RELEASE_DMG_SIZE%<small>SHA-256 <code>%RELEASE_DMG_SHA%</code></small></dd>
+        </div>
+        <div class="row">
+          <dt><a href="%RELEASE_ZIP_URL%">%RELEASE_ZIP_NAME%</a></dt>
+          <dd>%RELEASE_ZIP_SIZE%<small>SHA-256 <code>%RELEASE_ZIP_SHA%</code></small></dd>
+        </div>
+      </dl>
+      <p>
+        <a href="%RELEASE_PAGE_URL%">Release on GitHub</a> ·
+        <a href="%RELEASE_APPCAST_URL%">Update feed (appcast.xml)</a>
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <span>little systems — little things for the machines we love.</span>
+      <nav aria-label="Footer">
+        <a href="/faq/">FAQ</a>
+        <a href="/press/">Press</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+        <a href="/license/">Licence</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ — Bloom for Mac</title>
+    <meta
+      name="description"
+      content="Common questions about Bloom for Mac: price, the first-launch warning, Macs without a notch, updates, privacy, and how to uninstall."
+    />
+    <link rel="canonical" href="%SITE_URL%/faq/" />
+    <link rel="icon" type="image/svg+xml" href="/brand/bloom-mark.svg" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="stylesheet" href="/src/pages.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Bloom for Mac really free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Bloom is free to download and use, with no account, no ads, no subscription and no in-app purchases. It is free, but it is not open source: it comes under the Bloom for Mac Freeware Licence Agreement, which allows personal and commercial use." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does macOS warn me the first time I open Bloom?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Bloom is signed with its own long-lived release identity rather than a paid Apple Developer account, so macOS asks you to confirm the first launch. Open System Settings, Privacy & Security, choose Open next to the Bloom message, then confirm with Open Anyway. You only do this once." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Macs does Bloom run on?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Bloom needs macOS %RELEASE_MIN_OS% or later on a Mac with Apple silicon." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Bloom work on a Mac without a notch or on an external display?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. On a MacBook with a notch the Island wraps the notch. On displays without one, Bloom shows a floating pill at the top of the screen instead." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do updates work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Bloom updates itself with Sparkle. Every update is verified against Bloom's EdDSA key before it installs, and the permissions you gave stay in place. You can also choose Check for Updates in Settings, About." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Bloom send my data anywhere?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No accounts, analytics or telemetry. Bloom only goes online to fetch synced lyrics from LRCLIB, which you can turn off, and to check for updates on GitHub." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I uninstall Bloom?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Disconnect any coding agents in Settings, Integrations, turn off Launch at Login, and quit Bloom. Then move Bloom from Applications to the Trash and delete the folder ~/Library/Application Support/Bloom." }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/"><img src="/brand/bloom-mark.svg" alt="" />Bloom for Mac</a>
+      <nav aria-label="Site">
+        <a href="/">Overview</a>
+        <a href="/faq/" aria-current="page">FAQ</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/press/">Press</a>
+        <a href="/support/">Support</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Questions</h1>
+      <p class="lede">Short answers about Bloom for Mac.</p>
+
+      <h2>Is Bloom really free?</h2>
+      <p>
+        Yes. Bloom is free to download and use, with no account, no ads, no subscription and no
+        in-app purchases. It's free, but it isn't open source: it comes under the
+        <a href="/license/">Bloom for Mac Freeware Licence Agreement</a>, which allows personal and
+        commercial use.
+      </p>
+
+      <h2>Why does macOS warn me the first time I open Bloom?</h2>
+      <p>
+        Bloom is signed with its own long-lived release identity rather than a paid Apple Developer
+        account, so macOS asks you to confirm the first launch. Open System Settings → Privacy &amp;
+        Security, choose <strong>Open</strong> next to the Bloom message, then confirm with
+        <strong>Open Anyway</strong>. You only do this once. The
+        <a href="/support/">Support</a> page shows how to check your download's checksum first.
+      </p>
+
+      <h2>Which Macs does Bloom run on?</h2>
+      <p>macOS %RELEASE_MIN_OS% or later, on a Mac with Apple silicon.</p>
+
+      <h2>Does it work without a notch, or on an external display?</h2>
+      <p>
+        Yes. On a MacBook with a notch, the Island wraps the notch. On displays without one, Bloom
+        shows a floating pill at the top of the screen instead.
+      </p>
+
+      <h2>Which music apps does it show?</h2>
+      <p>
+        Bloom shows what macOS reports as Now Playing, with artwork, a visualizer and synced
+        lyrics. Which playback controls work depends on the app that is playing.
+      </p>
+
+      <h2>Which coding agents does it support?</h2>
+      <p>
+        Claude Code, Codex and OpenCode. Connect them in Bloom's Settings → Integrations. Their
+        hooks report to Bloom over <code>127.0.0.1</code> only, so nothing leaves your Mac.
+      </p>
+
+      <h2>How do updates work?</h2>
+      <p>
+        Bloom updates itself with Sparkle. Every update is verified against Bloom's EdDSA key before
+        it installs, and the permissions you gave stay in place. You can also choose
+        <strong>Check for Updates</strong> in Settings → About. Past versions are listed on the
+        <a href="/changelog/">Changelog</a>.
+      </p>
+
+      <h2>Does Bloom send my data anywhere?</h2>
+      <p>
+        No accounts, analytics or telemetry. Bloom only goes online to fetch synced lyrics from
+        LRCLIB, which you can turn off, and to check for updates on GitHub. The
+        <a href="/privacy/">Privacy</a> page lists every permission and what it's for.
+      </p>
+
+      <h2>Is there a Windows or Linux version?</h2>
+      <p>
+        Yes: <a href="https://bloom.sehaz.space">Bloom for Windows</a> and
+        <a href="https://github.com/little-systems/bloom-dots">Bloom for Linux</a> (Arch and Hyprland).
+      </p>
+
+      <h2 id="uninstall">How do I uninstall Bloom?</h2>
+      <ol>
+        <li>
+          If you connected coding agents, open Bloom's Settings → Integrations and choose
+          <strong>Disconnect</strong> for each one. This removes Bloom's hooks from Claude Code,
+          Codex and OpenCode.
+        </li>
+        <li>In Settings → General, turn off <strong>Launch at Login</strong>.</li>
+        <li>Choose <strong>Quit Bloom</strong> in Settings → General or from Bloom's menu bar icon.</li>
+        <li>Move Bloom from Applications to the Trash.</li>
+        <li>
+          Delete <code>~/Library/Application Support/Bloom</code>. It holds your settings and, if you
+          used it, Clipboard History.
+        </li>
+        <li>
+          Optional: clear the permissions you gave Bloom by running
+          <code>tccutil reset All com.littlesystems.bloom</code> in Terminal.
+        </li>
+      </ol>
+
+      <h2>Something else?</h2>
+      <p>Ask on the <a href="/support/">Support</a> page.</p>
+    </main>
+
+    <footer class="site-footer">
+      <span>little systems — little things for the machines we love.</span>
+      <nav aria-label="Footer">
+        <a href="/changelog/">Changelog</a>
+        <a href="/press/">Press</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+        <a href="/license/">Licence</a>
+      </nav>
+    </footer>
+  </body>
+</html>
