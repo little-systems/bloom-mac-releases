@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy — Bloom for Mac</title>
+    <meta
+      name="description"
+      content="What Bloom for Mac reads, what stays on your Mac, and the only network requests it makes."
+    />
+    <link rel="icon" type="image/svg+xml" href="/brand/bloom-mark.svg" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="stylesheet" crossorigin href="/assets/pages-D57tNFi_.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/"><img src="/brand/bloom-mark.svg" alt="" />Bloom for Mac</a>
+      <nav aria-label="Site">
+        <a href="/">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/press/">Press</a>
+        <a href="/support/">Support</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Privacy</h1>
+      <p class="lede">
+        Bloom has no accounts, no analytics and no telemetry. It runs on your Mac and keeps what
+        it stores there.
+      </p>
+      <p class="updated">Reviewed for Bloom for Mac 1.2.0. Last updated 4 December 2026.</p>
+
+      <h2>What Bloom asks macOS for</h2>
+      <p>
+        Each permission belongs to one feature, and Bloom asks for it only when you use that feature.
+        You can turn any of them off in System Settings → Privacy &amp; Security.
+      </p>
+      <dl class="table">
+        <div class="row">
+          <dt>Calendars</dt>
+          <dd>
+            Shows your upcoming events next to the focus timer.
+            <small>Asked for from the Calendar panel only. Events are read on your Mac and never sent anywhere.</small>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Audio capture</dt>
+          <dd>
+            Lets the per-app sound mixer change an app's volume or output.
+            <small>Asked for only when you first change an app's sound. Audio is never recorded or stored. The music visualizer doesn't use it.</small>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Bluetooth</dt>
+          <dd>
+            Shows Bluetooth accessories connected to this Mac and their battery levels when available.
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Automation</dt>
+          <dd>
+            Controls playback for a music player you connect as a fallback.
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Accessibility</dt>
+          <dd>
+            Optional. Lets Bloom replace the macOS volume, brightness and keyboard-light indicators,
+            and paste items from Clipboard History.
+            <small>Bloom asks from its Settings when you turn on a feature that needs it.</small>
+          </dd>
+        </div>
+      </dl>
+
+      <h2>What stays on your Mac</h2>
+      <ul>
+        <li>
+          Bloom keeps its own data in <code>~/Library/Application Support/Bloom</code>:
+          <code>settings.json</code>, written so only your user account can read it, and, if you
+          turn it on, Clipboard History in a private <code>clipboard</code> folder.
+        </li>
+        <li>
+          <strong>Clipboard History is off by default.</strong> When you turn it on, it keeps the last
+          30 items unless you change the limit, and it can clear itself when Bloom quits.
+        </li>
+        <li>
+          Coding-agent activity (Claude Code, Codex, OpenCode) reaches Bloom through hooks that talk
+          to <code>127.0.0.1</code> only. Nothing about your prompts or projects leaves your Mac
+          through Bloom.
+        </li>
+      </ul>
+
+      <h2>The only network requests Bloom makes</h2>
+      <dl class="table">
+        <div class="row">
+          <dt>Online lyrics</dt>
+          <dd>
+            When you open Lyrics, Bloom looks the song up on <a href="https://lrclib.net">LRCLIB</a>,
+            a free, community-run catalogue, sending only the track's title, artist, album and length.
+            <small>On by default. Turn off Online Lyrics in Bloom's Settings to stop these requests.</small>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Updates</dt>
+          <dd>
+            Bloom uses Sparkle to download the update feed (<code>appcast.xml</code>) and new versions
+            from GitHub. Every update is checked against Bloom's EdDSA key before it installs.
+          </dd>
+        </div>
+      </dl>
+      <p>There are no other servers. Bloom has no crash reporter, no usage statistics and no ads.</p>
+
+      <h2>This website</h2>
+      <p>
+        This site sets no cookies, runs no analytics and loads no third-party scripts or fonts.
+        The keynote's sound is off until you turn it on, and it plays only in your browser.
+      </p>
+      <p>
+        Downloads come from GitHub Releases, so GitHub's
+        <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>
+        applies to those requests.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        Ask on the <a href="/support/">Support</a> page. If Bloom's behaviour ever changes what
+        this page says, the page will change first.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <span>little systems — little things for the machines we love.</span>
+      <nav aria-label="Footer">
+        <a href="https://github.com/little-systems/bloom-mac-releases/releases/tag/v1.2.1">Release notes</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/press/">Press</a>
+        <a href="/support/">Support</a>
+        <a href="/license/">Licence</a>
+      </nav>
+    </footer>
+  </body>
+</html>
