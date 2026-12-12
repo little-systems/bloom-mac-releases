@@ -191,7 +191,7 @@ Want to just say it's cool? A star goes a long way.
 
 ---
 
-The [website](https://bloom-for-mac.vercel.app)'s source lives in [`site/`](site/).
+The [website](https://bloom-for-mac.vercel.app)'s source lives in [`mac/`](https://github.com/little-systems/bloom-web/tree/main/mac) of [little-systems/bloom-web](https://github.com/little-systems/bloom-web), beside the Windows and Linux sites.
 
 ---
 
